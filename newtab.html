@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body, html { margin: 0; width: 100vw; height: 100vh; overflow: hidden; background: #121212; }
+    #customFrame { width: 100%; height: 100%; border: none; }
+  </style>
+</head>
+<body>
+  <iframe id="customFrame"></iframe>
+  <script>
+    chrome.storage.local.get(['customNewTabHtml'], (result) => {
+      const frame = document.getElementById('customFrame');
+      if (result.customNewTabHtml) {
+        frame.srcdoc = result.customNewTabHtml;
+      } else {
+        frame.srcdoc = `<html style="background:#1e1e2f;color:white;display:flex;align-items:center;justify-content:center;font-family:sans-serif;"><h1>Upload a custom HTML file in Chrome+ Dashboard</h1></html>`;
+      }
+    });
+  </script>
+</body>
+</html>
