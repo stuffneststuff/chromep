@@ -1,2 +1,2 @@
-# chromep
+# Chrome Plus
 Chrome Plus (Chrome +)
