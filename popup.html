@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { min-height: auto; padding: 20px; width: 250px; }
+    .glass-panel { padding: 20px; }
+    button { width: 100%; margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <div class="glass-panel">
+    <h2>Chrome +</h2>
+    <button id="btnDash">Dashboard</button>
+    <button id="btnFocus">Enter Focus Mode</button>
+    <button id="btnGame">Play Stacker</button>
+  </div>
+  <script>
+    document.getElementById('btnDash').onclick = () => chrome.tabs.create({url: 'main.html'});
+    document.getElementById('btnFocus').onclick = () => chrome.tabs.create({url: 'focus.html'});
+    document.getElementById('btnGame').onclick = () => chrome.tabs.create({url: 'game.html'});
+  </script>
+</body>
+</html>
