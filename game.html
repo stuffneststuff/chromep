@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="glass-panel" id="cooldownMsg" style="display: none;">
+    <h2>Focus Time!</h2>
+    <p id="timeRemaining"></p>
+    <button onclick="window.close()">Close</button>
+  </div>
+
+  <div class="glass-panel" id="gameArea" style="display: none;">
+    <h2>Stacker</h2>
+    <canvas id="gameCanvas" width="300" height="400" style="background: rgba(0,0,0,0.5); border-radius: 8px;"></canvas>
+    <br>
+    <button id="dropBtn">Drop Block</button>
+  </div>
+
+  <script>
+    const cooldownMs = 10 * 60 * 1000; // 10 minutes
+    
+    chrome.storage.local.get(['lastPlayedTime'], (result) => {
+      const now = Date.now();
+      const last = result.lastPlayedTime || 0;
+      
+      if (now - last > cooldownMs) {
+        document.getElementById('gameArea').style.display = 'block';
+        chrome.storage.local.set({ lastPlayedTime: now });
+        initGame(); // Starts the game loop
+      } else {
+        document.getElementById('cooldownMsg').style.display = 'block';
+        const minLeft = Math.ceil((cooldownMs - (now - last)) / 60000);
+        document.getElementById('timeRemaining').innerText = `You can play again in ${minLeft} minutes.`;
+      }
+    });
+
+    function initGame() {
+      // Basic implementation for the canvas stacker
+      const ctx = document.getElementById('gameCanvas').getContext('2d');
+      ctx.fillStyle = '#4CAF50';
+      ctx.fillRect(100, 350, 100, 20); // Dummy block
+      document.getElementById('dropBtn').onclick = () => alert('Block Dropped!');
+    }
+  </script>
+</body>
+</html>
