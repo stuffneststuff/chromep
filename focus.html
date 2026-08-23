@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { transition: zoom 0.2s ease; overflow: hidden; }
+    #exitConfirm { display: none; }
+  </style>
+</head>
+<body>
+  <div class="glass-panel" style="width: 500px;">
+    <h1>Focus Mode</h1>
+    <h2 id="timer" style="font-size: 3em; margin: 20px 0;">25:00</h2>
+    <p>Battery: <span id="batteryInfo">--%</span></p>
+    
+    <div>
+      <button onclick="document.body.style.zoom = (parseFloat(document.body.style.zoom || 1) + 0.1)">Zoom In +</button>
+      <button onclick="document.body.style.zoom = (parseFloat(document.body.style.zoom || 1) - 0.1)">Zoom Out -</button>
+    </div>
+
+    <div style="margin-top: 40px;">
+      <button id="requestExit" class="danger-btn">Leave Focus Mode</button>
+      <button id="exitConfirm" class="danger-btn">Yes, quit (10)</button>
+    </div>
+  </div>
+
+  <script>
+    // Battery readout
+    navigator.getBattery().then(b => {
+      const update = () => document.getElementById('batteryInfo').innerText = `${Math.round(b.level * 100)}%`;
+      update();
+      b.addEventListener('levelchange', update);
+    });
+
+    // 10-second penalty logic
+    const reqBtn = document.getElementById('requestExit');
+    const confirmBtn = document.getElementById('exitConfirm');
+    
+    reqBtn.onclick = () => {
+      reqBtn.style.display = 'none';
+      confirmBtn.style.display = 'inline-block';
+      let left = 10;
+      const int = setInterval(() => {
+        left--;
+        confirmBtn.innerText = `Yes, quit (${left})`;
+        if (left <= 0) {
+          clearInterval(int);
+          confirmBtn.innerText = "Exit Now";
+          confirmBtn.onclick = () => window.close();
+        }
+      }, 1000);
+    };
+  </script>
+</body>
+</html>
