@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="styles.css">
+  <style> body { justify-content: flex-start; padding: 40px; } .glass-panel { width: 600px; margin-bottom: 24px; } </style>
+</head>
+<body>
+  <div class="glass-panel">
+    <h2>🎨 Custom New Tab</h2>
+    <p>Upload your own HTML file for an interactive background.</p>
+    <input type="file" id="htmlUpload" accept=".html" style="margin: 10px 0; color: white;" />
+    <br>
+    <button id="saveHtmlBtn">Save Background</button>
+    <button id="clearHtmlBtn" class="danger-btn">Reset</button>
+  </div>
+
+  <div class="glass-panel">
+    <h2>🖱️ Global Cursor</h2>
+    <input type="text" id="cursorUrl" placeholder="Paste image URL (PNG/GIF)" style="padding: 10px; width: 80%; border-radius: 8px; border: none; margin-bottom: 15px;">
+    <br>
+    <button id="saveCursorBtn">Apply to All Sites</button>
+  </div>
+
+  <div class="glass-panel">
+    <h2>🗂️ Tab Organizer</h2>
+    <button id="organizeTabsBtn">Group Open Tabs by Website</button>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
